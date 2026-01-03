@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>To Do List</title>
+    <style>
+        :root{
+            --bg: #2f241e;
+            --card: #3f2f27;
+            --accent: #d98324;
+            --muted: #efdcab;
+            --success: #2ac71f;
+            --danger: #ff5b5b;
+            --glass: rgba(255,255,255,0.04);
+        }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{
+            font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background:
+                radial-gradient(1200px 800px at 10% 10%, rgba(217,131,36,0.06), transparent 8%),
+                radial-gradient(900px 600px at 90% 90%, rgba(46,199,31,0.03), transparent 8%),
+                var(--bg);
+            color:var(--muted);
+            min-height:100vh;
+            padding:4vh 4vw;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .container{
+            max-width:960px;
+            margin:0 auto;
+        }
+
+        .heading{
+            text-align:center;
+            font-weight:700;
+            letter-spacing:0.35rem;
+            font-size:clamp(1.6rem,6vw,3.6rem);
+            color:var(--muted);
+            margin-bottom:2.2rem;
+            text-transform:uppercase;
+        }
+
+        .card{
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            border-radius:14px;
+            padding:1.4rem;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .controls{
+            display:flex;
+            gap:0.9rem;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+        }
+
+        .input-wrap{
+            display:flex;
+            gap:0.8rem;
+            flex:1 1 60%;
+        }
+
+        #textInput{
+            flex:1;
+            padding:0.8rem 1rem;
+            border-radius:999px;
+            border: 2px solid rgba(217,131,36,0.18);
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+            color:var(--muted);
+            font-size:1rem;
+            outline:none;
+            transition: box-shadow .18s ease, border-color .18s ease, transform .06s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+        #textInput:focus{
+            box-shadow: 0 8px 30px rgba(217,131,36,0.12);
+            border-color: var(--accent);
+        }
+
+        #addButton{
+            background:var(--accent);
+            color:var(--bg);
+            border:none;
+            border-radius:12px;
+            padding:0.72rem 1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition: transform .08s ease, opacity .12s ease;
+            box-shadow: 0 6px 18px rgba(217,131,36,0.14);
+            min-width:5.2rem;
+        }
+        #addButton:active{ transform: translateY(1px) }
+        #addButton:hover{ opacity:0.95 }
+
+        .meta{
+            color:rgba(239,220,171,0.9);
+            font-size:.95rem;
+            text-align:right;
+            min-width:28%;
+        }
+
+        #taskList{
+            margin-top:1.2rem;
+            display:flex;
+            flex-direction:column;
+            gap:0.8rem;
+        }
+
+        .block{
+            display:flex;
+            align-items:center;
+            gap:0.9rem;
+            justify-content:space-between;
+            background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(255,255,255,0.01));
+            border-radius:10px;
+            padding:0.9rem 1rem;
+            color:var(--muted);
+            font-size:1rem;
+            border:1px solid rgba(255,255,255,0.02);
+            transition: transform .12s ease, box-shadow .12s ease;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            align-items:center;
+            overflow-wrap:break-word;
+            word-break:break-word;
+        }
+        .block:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.45) }
+
+        .taskText{
+            flex:1;
+            padding-right:0.6rem;
+            line-height:1.3;
+        }
+        .taskText.completed{
+            text-decoration:line-through;
+            opacity:0.55;
+            color:rgba(239,220,171,0.8);
+        }
+
+        .actions{
+            display:flex;
+            gap:0.5rem;
+            align-items:center;
+        }
+        .icon-btn{
+            height:36px;
+            width:36px;
+            display:inline-grid;
+            place-items:center;
+            border-radius:8px;
+            border:none;
+            padding:6px;
+            cursor:pointer;
+            transition:transform .08s ease, background .12s ease;
+            background:var(--glass);
+        }
+        .icon-btn svg{ width:20px; height:20px; display:block }
+        .icon-btn.delete{ color:var(--danger); }
+        .icon-btn.complete{ color:var(--success); }
+        .icon-btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,0.02) }
+
+        .empty{
+            text-align:center;
+            padding:2rem 1rem;
+            color:rgba(239,220,171,0.75);
+            font-style:italic;
+        }
+
+        @media (max-width:768px){
+            .controls{flex-direction:column;align-items:stretch}
+            .input-wrap{flex:1 1 100%}
+            .meta{min-width:100%;text-align:left;margin-top:0.6rem}
+            .icon-btn{height:44px;width:44px}
+            .icon-btn svg{width:22px;height:22px}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heading">TODO APP</div>
+
+        <div class="card">
+            <div class="controls">
+                <div class="input-wrap">
+                    <input id="textInput" type="text" placeholder="Type your task here..." aria-label="Task description">
+                    <button id="addButton" type="button" aria-label="Add task">Add +</button>
+                </div>
+                <div class="meta" id="metaCount">0 tasks</div>
+            </div>
+
+            <div id="taskList" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script>
+        const addButton = document.getElementById('addButton');
+        const textInput = document.getElementById('textInput');
+        const taskList = document.getElementById('taskList');
+        const metaCount = document.getElementById('metaCount');
+
+        let tasks = JSON.parse(localStorage.getItem('todo_tasks') || '[]');
+
+        function saveTasks(){
+            localStorage.setItem('todo_tasks', JSON.stringify(tasks));
+            renderMeta();
+        }
+
+        function renderMeta(){
+            const total = tasks.length;
+            const done = tasks.filter(t=>t.done).length;
+            metaCount.textContent = total === 0 ? 'No tasks yet' : `${total} task${total>1?'s':''} • ${done} done`;
+        }
+
+        function createTaskElement(task){
+            const wrapper = document.createElement('div');
+            wrapper.className = 'block';
+            wrapper.dataset.id = task.id;
+
+            const p = document.createElement('div');
+            p.className = 'taskText' + (task.done ? ' completed' : '');
+            p.textContent = task.text;
+            wrapper.appendChild(p);
+
+            const actions = document.createElement('div');
+            actions.className = 'actions';
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'icon-btn delete';
+            delBtn.title = 'Delete';
+            delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 7h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7z"/><path d="M9 3h6v2H9z"/></svg>`;
+            delBtn.addEventListener('click', ()=>{
+                tasks = tasks.filter(t=>t.id !== task.id);
+                wrapper.remove();
+                saveTasks();
+                if(tasks.length===0) showEmpty();
+            });
+
+            const compBtn = document.createElement('button');
+            compBtn.type = 'button';
+            compBtn.className = 'icon-btn complete';
+            compBtn.title = task.done ? 'Mark as not done' : 'Complete';
+            compBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l1.4-1.4L9 13.4l8.8-8.8L19.2 6z"/></svg>`;
+            compBtn.addEventListener('click', ()=>{
+                task.done = !task.done;
+                p.classList.toggle('completed', task.done);
+                saveTasks();
+            });
+
+            actions.appendChild(compBtn);
+            actions.appendChild(delBtn);
+            wrapper.appendChild(actions);
+
+            // subtle insertion animation
+            wrapper.style.transform = 'translateY(8px)';
+            wrapper.style.opacity = '0';
+            requestAnimationFrame(()=> {
+                wrapper.style.transition = 'transform .18s ease, opacity .18s ease';
+                wrapper.style.transform = 'translateY(0)';
+                wrapper.style.opacity = '1';
+            });
+
+            return wrapper;
+        }
+
+        function renderList(){
+            taskList.innerHTML = '';
+            if(tasks.length === 0){
+                showEmpty();
+                return;
+            }
+            tasks.forEach(t=>{
+                taskList.appendChild(createTaskElement(t));
+            });
+        }
+
+        function showEmpty(){
+            taskList.innerHTML = `<div class="empty">You're all caught up — add a task to get started.</div>`;
+            renderMeta();
+        }
+
+        function addTaskFromInput(){
+            const value = textInput.value.trim();
+            if(!value){
+                textInput.value = '';
+                textInput.focus();
+                return;
+            }
+            const newTask = { id: Date.now().toString(36), text: value, done: false };
+            tasks.unshift(newTask);
+            saveTasks();
+            renderList();
+            textInput.value = '';
+            textInput.focus();
+        }
+
+        addButton.addEventListener('click', addTaskFromInput);
+        textInput.addEventListener('keydown', (e)=>{
+            if(e.key === 'Enter') addTaskFromInput();
+        });
+
+        // Initial load
+        renderList();
+    </script>
+</body>
+</html>
