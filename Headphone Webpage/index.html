@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Combined Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700;900&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>fLOAt</title>
+    <style>
+        :root{
+            --bg: #111317;
+            --muted-bg: #213133;
+            --accent: #76ABAE;
+            --accent-2: #73bcc0;
+            --card-text: #E9FBF9;
+            --brand: #EEEEEE;
+            --glass: rgba(255,255,255,0.03);
+        }
+        /* sensible reset */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html,body { height: 100%; }
+        body {
+            font-family: "Lato", Arial, sans-serif;
+            background: linear-gradient(180deg,var(--bg),#0f1213 120%);
+            color: var(--brand);
+            -webkit-font-smoothing:antialiased;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        .site-nav{
+            background: linear-gradient(90deg,var(--accent), #5e9ea1);
+            padding: 0.65rem 1rem;
+            display:flex;
+            align-items:center;
+            gap:1rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+        .site-nav .logo{
+            margin-left:auto;
+            display:inline-block;
+            font-size:1.45rem;
+            background: #c94b4b;
+            color: white;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            text-align:center;
+            transition: all .18s ease;
+            cursor:pointer;
+        }
+        .site-nav .logo:hover{ background: white; color: #c94b4b;}
+
+        .site-nav .nav-item{
+            cursor:pointer;
+            font-weight:700;
+            color: #082022;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            transition: background .12s ease, color .12s ease, transform .12s ease;
+            font-size: 0.95rem;
+        }
+        .site-nav .nav-item:hover{ background: rgba(255,255,255,0.12); color: var(--brand); transform: translateY(-2px); }
+
+        /* HERO */
+        .hero{
+            display:flex;
+            gap: 2rem;
+            align-items:center;
+            padding: 2.4rem 3rem;
+            min-height: 36vh;
+            position: relative;
+            background: linear-gradient(180deg, rgba(118,171,174,0.06), transparent 60%);
+        }
+        .hero-left{
+            flex: 0 0 44%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        #productimg{
+            width: 100%;
+            max-width: 32rem;
+            border-radius: 12px;
+            filter: drop-shadow(0 12px 30px rgba(0,0,0,0.7));
+            transition: transform .25s ease, filter .25s ease;
+        }
+        #productimg:hover{ transform: translateY(-8px) scale(1.02); }
+
+        .hero-right{
+            flex: 1;
+            color: #061213;
+            padding: 1.2rem;
+        }
+        #maintxt{
+            font-family: "Roboto Condensed", sans-serif;
+            font-size: clamp(1.6rem, 4.5vw, 3.6rem);
+            line-height: 1.02;
+            color: #f7fbfb;
+            background: linear-gradient(90deg,#e6ffff, #d4ffff);
+            -webkit-background-clip: text;
+            background-clip:text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.02em;
+        }
+        #subtitle{
+            color: rgba(239,243,243,0.9);
+            margin: .25rem 0 1rem 0;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .hero-cta{
+            display:flex;
+            gap:.75rem;
+            align-items:center;
+            margin-top: .6rem;
+        }
+        .btn-primary{
+            background: var(--accent-2);
+            color: #071617;
+            border: none;
+            padding: .6rem 1rem;
+            border-radius: 8px;
+            font-weight:700;
+            box-shadow: 0 8px 18px rgba(115,188,192,0.12);
+            cursor:pointer;
+            transition: transform .12s ease, box-shadow .12s ease;
+        }
+        .btn-ghost{
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--brand);
+            padding:.55rem .9rem;
+            border-radius:8px;
+            cursor:pointer;
+        }
+        .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 16px 36px rgba(115,188,192,0.18); }
+
+        /* decorative line & badge */
+        #line{
+            width: 42%;
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            border: none;
+            border-radius: 20px;
+            margin-top: 1.4rem;
+        }
+        #mainslog{
+            margin-top:.6rem;
+            color: rgba(255,255,255,0.85);
+            font-weight:600;
+            font-size:.95rem;
+            letter-spacing:.12em;
+        }
+
+        /* categories */
+        .heading1{
+            font-size: 1.4rem;
+            color: var(--card-text);
+            margin: 2rem 1.5rem 0.75rem 1.5rem;
+            text-align:left;
+            font-weight:700;
+        }
+        .categories{
+            display:flex;
+            gap: .8rem;
+            padding: .75rem 1.25rem;
+            overflow-x:auto;
+            scrollbar-width: thin;
+        }
+        .category-img{
+            width:4.6rem;
+            height:4.6rem;
+            object-fit:cover;
+            border-radius: .8rem;
+            flex:0 0 auto;
+            transition: transform .18s ease, box-shadow .18s ease;
+            cursor:pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+        }
+        .category-img:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+
+        /* cards / best sellers */
+        .group {
+            padding: 1rem 1.5rem 3rem 1.5rem;
+        }
+        .card {
+            background: linear-gradient(180deg, var(--muted-bg), rgba(0,0,0,0.18));
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            color: var(--card-text);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: transform .16s ease, box-shadow .16s ease;
+        }
+        .card:hover{ transform: translateY(-8px); box-shadow: 0 26px 46px rgba(0,0,0,0.65); }
+        .card .card-img-top{ height: 10.6rem; object-fit:cover; }
+        .card-title{ font-weight:700; color: #eafaf9; font-size:1.05rem; }
+        .card-text{ color: rgba(255,255,255,0.9); font-size:0.96rem; }
+        .card-text small{ text-decoration: line-through; color: rgba(255,255,255,0.35); margin-left: .45rem; font-weight:600; }
+        .card-text span{ color: #7ef3d2; font-weight:700; margin-left:.6rem; font-size:0.95rem; }
+        .but {
+            display:inline-block;
+            background: var(--accent-2);
+            color: #071617;
+            font-weight: 800;
+            padding: .45rem .9rem;
+            border-radius: 8px;
+            cursor:pointer;
+            border:none;
+            margin-top: .6rem;
+            transition: transform .12s ease;
+        }
+        .but:hover{ transform: translateY(-3px); }
+
+        /* responsive tweaks */
+        @media (max-width: 900px){
+            .hero{ flex-direction:column; gap:1rem; padding:1.3rem; }
+            .hero-left{ flex-basis:100%; }
+            .hero-right{ text-align:center; }
+            #line{ width: 70%; margin-left:auto; margin-right:auto; }
+            .site-nav{ gap:.6rem; padding:.5rem; }
+            .site-nav .nav-item{ display:none; } /* keep simple on small screens */
+            .site-nav .logo{ margin-left:0; }
+            .categories{ padding-left:1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+        <span class="nav-item">HOME</span>
+        <span class="nav-item">ABOUT</span>
+        <span class="nav-item">STORES</span>
+        <span class="nav-item">CONTACT</span>
+        <span class="logo" aria-hidden="true">fLOAt</span>
+    </nav>
+
+    <header class="hero" role="banner">
+        <div class="hero-left">
+            <img src="images/head.png" alt="fLOAt headphone product" id="productimg">
+        </div>
+        <div class="hero-right">
+            <h1 id="maintxt">Sound that Inspires, Quality that Endures.</h1>
+            <p id="subtitle">Premium audio equipment engineered for clarity and comfort. Discover wireless earbuds, headsets, speakers and more.</p>
+            <div class="hero-cta">
+                <button class="btn-primary" type="button">Shop Now</button>
+                <button class="btn-ghost" type="button">Learn More</button>
+            </div>
+            <hr id="line" aria-hidden="true">
+            <div id="mainslog">100% Genuine Products</div>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="heading1">Shop by Category</h2>
+        <div class="categories" role="list">
+            <img src="images/pod.png" alt="pods" class="category-img" role="listitem">
+            <img src="images/headphone.png" alt="headphones" class="category-img" role="listitem">
+            <img src="images/speak.png" alt="speakers" class="category-img" role="listitem">
+            <img src="images/smart.png" alt="smart devices" class="category-img" role="listitem">
+            <img src="images/mic.png" alt="microphones" class="category-img" role="listitem">
+            <img src="images/party.png" alt="party speakers" class="category-img" role="listitem">
+            <img src="images/neck.png" alt="neckband" class="category-img" role="listitem">
+            <img src="images/phone.png" alt="phone accessories" class="category-img" role="listitem">
+            <img src="images/wireless.png" alt="wireless accessories" class="category-img" role="listitem">
+            <img src="images/charge.png" alt="chargers" class="category-img" role="listitem">
+            <img src="images/blue.png" alt="blue products" class="category-img" role="listitem">
+        </div>
+
+        <section class="group">
+            <h2 class="heading1">Best Sellers</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-1">
+                <div class="col">
+                    <div class="card">
+                      <img src="images/pods.jpg" class="card-img-top" alt="fLOAt MagiK pods">
+                      <div class="card-body">
+                        <h5 class="card-title">fLOAt MagiK</h5>
+                        <p class="card-text">₹ 999 <small>₹1499</small> <span>33% off</span></p>
+                        <button class="but" type="button">Buy</button>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card">
+                      <img src="images/img2.jpg" class="card-img-top" alt="fLOAt TiGeR">
+                      <div class="card-body">
+                        <h5 class="card-title">fLOAt TiGeR</h5>
+                        <p class="card-text">₹ 999 <small>₹2499</small> <span>60% off</span></p>
+                        <button class="but" type="button">Buy</button>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card">
+                      <img src="images/img3.jpg" class="card-img-top" alt="fLOAt ViBe-E">
+                      <div class="card-body">
+                        <h5 class="card-title">fLOAt ViBe-E</h5>
+                        <p class="card-text">₹ 1299 <small>₹4490</small> <span>71% off</span></p>
+                        <button class="but" type="button">Buy</button>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card">
+                      <img src="images/img4.jpg" class="card-img-top" alt="fLOAt MagiK 2">
+                      <div class="card-body">
+                        <h5 class="card-title">fLOAt MagiK (Pro)</h5>
+                        <p class="card-text">₹ 1299 <small>₹2499</small> <span>50% off</span></p>
+                        <button class="but" type="button">Buy</button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
